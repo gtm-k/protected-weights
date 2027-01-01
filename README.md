@@ -184,6 +184,7 @@ For that reason the code keeps some marks of the machine and the account it ran 
 - `quantlab/` and `scripts/run_*.py` are the 0.6B laptop study. They are an archive: they check for the author's project folder, sealed data and earlier run records, so they do not run elsewhere unchanged.
 - `cloudrun/` is the runner for Hugging Face Jobs that both sizes used later. Its inputs and names are configurable.
 - To score an HQQ package, the runner executes decoder and library files from the package folder after it checks their hashes. Treat a package from another person as code.
+- The requirement files pin the library versions that the study was scored with, and they stay as they are. Several of these versions have published security advisories. Install them in an isolated environment, and do not use them to load models or datasets from a source that you do not trust.
 
 The 32B jobs ran on one GPU with 96 GB of memory (NVIDIA RTX PRO 6000); the study did not find the smallest GPU that works. All jobs of the study cost about 37 USD of rented compute here, for both sizes and all checks. [Section 8 of the paper](paper/paper.md#8-reproducing-the-results) gives the steps.
 
