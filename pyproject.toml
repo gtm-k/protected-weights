@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantization-pilot"
+version = "0.1.0"
+description = "Local original/prime/Fibonacci/OR-union quantization pilot"
+requires-python = ">=3.11,<3.12"
+
+[tool.setuptools.packages.find]
+include = ["quantlab*", "cloudrun*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".review", ".remember", ".venv", "artifacts", "packages", ".claude", "vendor"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = "."
+exclude = '(^|[/\\])(\.review|\.remember|\.venv|artifacts|packages|\.claude|build|dist|vendor)([/\\]|$)'
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --import-mode=importlib"

@@ -1,0 +1,14 @@
+# Install torch first from the CUDA 12.8 index; see README.md.
+torch==2.8.0
+transformers==4.55.2
+huggingface-hub==0.34.4
+tokenizers==0.21.4
+datasets==4.0.0
+safetensors==0.6.2
+numpy==2.2.6
+scipy==1.15.3
+accelerate==1.10.1
+psutil==7.0.0
+pytest==8.4.1
+ruff==0.12.11
+mypy==1.17.1

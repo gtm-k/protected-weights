@@ -1,0 +1,103 @@
+{
+  "arm": "original",
+  "encode_environment": {
+    "compared_memory_bytes": null,
+    "cpu_affinity_count": 24,
+    "cpu_count": 24,
+    "cuda": "12.8",
+    "cuda_available": true,
+    "cudnn": 91002,
+    "dirty_writeback_bytes": null,
+    "driver": "596.52",
+    "effective_ram_bytes": 68369113088,
+    "gpu": {
+      "capability": "8.6",
+      "count": 1,
+      "name": "NVIDIA RTX A4500 Laptop GPU",
+      "total_memory_bytes": 17179344896
+    },
+    "host_ram_bytes": 68369113088,
+    "memory_stat": null,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.5",
+    "python_implementation": "CPython",
+    "ram_bytes": 68369113088,
+    "raw_usage_bytes": null,
+    "source": "host",
+    "torch": "2.8.0+cu128",
+    "workdir_filesystem": {
+      "fstype": "NTFS",
+      "mountpoint": "C:/"
+    },
+    "workdir_free_bytes": 122895450112,
+    "workdir_total_bytes": 1021821579264
+  },
+  "executor": null,
+  "files": [
+    {
+      "nbytes": 661,
+      "path": "config.json",
+      "sha256": "74a1675ed62a460560eefa01b8fd87a287685637cc9493deb6639acea74bcbbc"
+    },
+    {
+      "nbytes": 371376,
+      "path": "model.safetensors",
+      "sha256": "c6bc86a97d567901cf51cda86dfb7fef69a33175643264552d1c74beb0fa9a0d"
+    },
+    {
+      "nbytes": 30,
+      "path": "special_tokens_map.json",
+      "sha256": "a46b0e7030b0b643c1fa11e0e579657ff879d1014c0d937d8a4560cf43623afd"
+    },
+    {
+      "nbytes": 5632,
+      "path": "tokenizer.json",
+      "sha256": "3c96a7ceecee31752a132573eeaf2d54d4f2125fe01f31728d4d2ecdfb11f34a"
+    },
+    {
+      "nbytes": 419,
+      "path": "tokenizer_config.json",
+      "sha256": "065d14921c71092c5f92f96e05b026c1a37729e16aecc7e7f32daf81b099d5be"
+    }
+  ],
+  "files_root": "model",
+  "format": "cloudrun-validation-summary-v1",
+  "hf_job_id": null,
+  "manifest_nbytes": 6406,
+  "manifest_sha256": "7d92ffa2004d5fdf7d2d148034699906689ed51f15cbc7371d89672ad69ff9e5",
+  "mode": "dev",
+  "model_revision": "1111111111111111111111111111111111111111",
+  "package_bytes": 378118,
+  "profile": "test-tiny-qwen3",
+  "provenance": {
+    "archive_sha256": null,
+    "device": "cpu",
+    "flavor": null,
+    "hub_commit_sha": null,
+    "image_digest": null,
+    "lock_sha256": null,
+    "model_revision": "1111111111111111111111111111111111111111",
+    "source_sha": null
+  },
+  "run_id": "encode-original",
+  "source_anchor": "70dd9786bb153dd6ff88328407ad90446557a5a552eb86bcabf6ba2c4f688c53",
+  "stream_bytes": {
+    "coefficients_bytes": 0,
+    "payload_files": 1,
+    "payload_header_bytes": 1456,
+    "target_elements": 114688,
+    "target_payload_bytes": 229376,
+    "target_stream_bytes": {
+      "words": 229376
+    },
+    "untouched_payload_bytes": 140544,
+    "untouched_stream_bytes": {
+      "words": 140544
+    }
+  },
+  "validated_anchor": "70dd9786bb153dd6ff88328407ad90446557a5a552eb86bcabf6ba2c4f688c53",
+  "validator": {
+    "original_manifest_rederived": true
+  },
+  "workers": 1
+}

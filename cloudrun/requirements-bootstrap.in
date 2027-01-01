@@ -1,0 +1,4 @@
+# Bootstrap environment: only what the inline bootstrap needs to fetch the code repo.
+# Installed with --require-hashes into a fresh venv before the bootstrap runs; the launcher
+# sends the lock content to the job (CLOUDRUN_BOOTSTRAP_LOCK), never the fetched tree.
+huggingface_hub==0.34.4

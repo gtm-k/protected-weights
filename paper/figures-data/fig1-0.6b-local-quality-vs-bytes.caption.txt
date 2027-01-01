@@ -1,0 +1,1 @@
+Figure 1. Qwen3-0.6B on the laptop GPU, all twelve versions of Table 4. Left: WikiText-2 perplexity ratio to Original on a log scale. Right: change in ARC-Easy normalized accuracy. Both are drawn against the complete package size. The dashed lines are the fixed limits. The square is Original and the blue point is the recipe.

@@ -1,0 +1,65 @@
+# Phase9 fixed top-level seed; the Linux builder resolves/freezes a separate closure.
+# The builder verifies wheels, installs offline and inspects an isolated final runtime.
+# NOT_READY: top-level published candidates; NOT a complete transitive lock.
+# No package bytes fetched, installed, built or tested in Linux.
+# --require-hashes rejects unresolved transitive dependencies.
+# HQQ has no published wheel; --only-binary rejects a source build.
+--require-hashes
+--only-binary=:all:
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Published metadata: https://pypi.org/pypi/accelerate/1.10.1/json observed 2026-10-16T22:22:03.6826841Z
+# Candidate: accelerate-1.10.1-py3-none-any.whl
+accelerate==1.10.1 --hash=sha256:3621cff60b9a27ce798857ece05e2b9f56fcc71631cfb31ccf71f0359c311f11
+
+# Published metadata: https://pypi.org/pypi/datasets/4.0.0/json observed 2026-10-16T22:22:03.4465405Z
+# Candidate: datasets-4.0.0-py3-none-any.whl
+datasets==4.0.0 --hash=sha256:7ef95e62025fd122882dbce6cb904c8cd3fbc829de6669a5eb939c77d50e203d
+
+# Published metadata: https://pypi.org/pypi/einops/0.8.1/json observed 2026-10-16T22:22:04.8226545Z
+# Candidate: einops-0.8.1-py3-none-any.whl
+einops==0.8.1 --hash=sha256:919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737
+
+# Published metadata: https://pypi.org/pypi/hqq/0.2.8.post1/json observed 2026-10-16T22:22:04.3503500Z
+# Candidate: hqq-0.2.8.post1.tar.gz
+hqq==0.2.8.post1 --hash=sha256:8fa34c074df43b32acf10173abbc7dfdeff1ae529b673acfc2628a1c9c61fc8a
+
+# Published metadata: https://pypi.org/pypi/huggingface_hub/0.34.4/json observed 2026-10-16T22:22:04.1666423Z
+# Candidate: huggingface_hub-0.34.4-py3-none-any.whl
+huggingface_hub==0.34.4 --hash=sha256:9b365d781739c93ff90c359844221beef048403f1bc1f1c123c191257c3c890a
+
+# Published metadata: https://pypi.org/pypi/numpy/2.2.6/json observed 2026-10-16T22:22:02.6218021Z
+# Candidate: numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+numpy==2.2.6 --hash=sha256:ba10f8411898fc418a521833e014a77d3ca01c15b0c6cdcce6a0d2897e6dbbdf
+
+# Published metadata: https://pypi.org/pypi/psutil/7.0.0/json observed 2026-10-16T22:22:03.9301408Z
+# Candidate: psutil-7.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+psutil==7.0.0 --hash=sha256:4b1388a4f6875d7e2aff5c4ca1cc16c545ed41dd8bb596cefea80111db353a34
+
+# Published metadata: https://pypi.org/pypi/safetensors/0.6.2/json observed 2026-10-16T22:22:02.9083549Z
+# Candidate: safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+safetensors==0.6.2 --hash=sha256:8045db2c872db8f4cbe3faa0495932d89c38c899c603f21e9b6486951a5ecb8f
+
+# Published metadata: https://pypi.org/pypi/scipy/1.15.3/json observed 2026-10-16T22:22:03.1685470Z
+# Candidate: scipy-1.15.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+scipy==1.15.3 --hash=sha256:39cb9c62e471b1bb3750066ecc3a3f3052b37751c7c3dfd0fd7e48900ed52982
+
+# Published metadata: https://pypi.org/pypi/termcolor/3.1.0/json observed 2026-10-16T22:22:04.5922666Z
+# Candidate: termcolor-3.1.0-py3-none-any.whl
+termcolor==3.1.0 --hash=sha256:591dd26b5c2ce03b9e43f391264626557873ce1d379019786f99b0c2bee140aa
+
+# Published metadata: https://pypi.org/pypi/tokenizers/0.21.4/json observed 2026-10-16T22:22:02.3475815Z
+# Candidate: tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+tokenizers==0.21.4 --hash=sha256:51b7eabb104f46c1c50b486520555715457ae833d5aee9ff6ae853d1130506ff
+
+# Published metadata: https://download.pytorch.org/whl/cu128/torch/ observed 2026-10-16T22:22:28.7216793Z
+# Candidate: torch-2.8.0+cu128-cp311-cp311-manylinux_2_28_x86_64.whl
+torch==2.8.0+cu128 --hash=sha256:039b9dcdd6bdbaa10a8a5cd6be22c4cb3e3589a341e5f904cbb571ca28f55bed
+
+# Published metadata: https://pypi.org/pypi/transformers/4.55.2/json observed 2026-10-16T22:22:02.1010007Z
+# Candidate: transformers-4.55.2-py3-none-any.whl
+transformers==4.55.2 --hash=sha256:097e3c2e2c0c9681db3da9d748d8f9d6a724c644514673d0030e8c5a1109f1f1
+
+# Isolated build/test tooling root (NOT a production runtime dependency): pytest==8.4.1
+# The Linux builder resolves its closure, freezes actual artifact hashes, verifies wheels,
+# and installs tooling only in build-evidence/test-tooling/environment.

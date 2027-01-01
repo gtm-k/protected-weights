@@ -1,0 +1,2 @@
+# Vendored third-party tree (scripts/export_vendor.py): keep every byte, no text conversion.
+vendor/** binary

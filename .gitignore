@@ -1,0 +1,17 @@
+.venv/
+.review/
+.remember/
+artifacts/
+packages/
+.claude/worktrees/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+prime-preserving-quantization-plan.md
+# Left out of the repository for a licence reason (NOTICE.md); a user may restore it from PyPI.
+/vendor/hqq-0.2.8.post1/einops/tests/test_examples.py

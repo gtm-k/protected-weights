@@ -1,0 +1,217 @@
+{
+  "arm": "magnitude",
+  "encode_environment": {
+    "compared_memory_bytes": null,
+    "cpu_affinity_count": 24,
+    "cpu_count": 24,
+    "cuda": "12.8",
+    "cuda_available": true,
+    "cudnn": 91002,
+    "dirty_writeback_bytes": null,
+    "driver": "596.52",
+    "effective_ram_bytes": 68369113088,
+    "gpu": {
+      "capability": "8.6",
+      "count": 1,
+      "name": "NVIDIA RTX A4500 Laptop GPU",
+      "total_memory_bytes": 17179344896
+    },
+    "host_ram_bytes": 68369113088,
+    "memory_stat": null,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.5",
+    "python_implementation": "CPython",
+    "ram_bytes": 68369113088,
+    "raw_usage_bytes": null,
+    "source": "host",
+    "torch": "2.8.0+cu128",
+    "workdir_filesystem": {
+      "fstype": "NTFS",
+      "mountpoint": "C:/"
+    },
+    "workdir_free_bytes": 122893811712,
+    "workdir_total_bytes": 1021821579264
+  },
+  "executor": "process",
+  "files": [
+    {
+      "nbytes": 661,
+      "path": "config.json",
+      "sha256": "74a1675ed62a460560eefa01b8fd87a287685637cc9493deb6639acea74bcbbc"
+    },
+    {
+      "nbytes": 372,
+      "path": "diagnostics.json",
+      "sha256": "96f2ced7ec51fad07ffdce821c12e2ef54c9e399fa4d3e72d5c331ec90de9500"
+    },
+    {
+      "nbytes": 30070,
+      "path": "hf32_contract.py",
+      "sha256": "74f667085250a19d6a3066f972fea3c2caee544685e01e31e238eec48d2c8ce0"
+    },
+    {
+      "nbytes": 15688,
+      "path": "hf32_decoder.py",
+      "sha256": "b000ba258c8a7bc4e9f0b147b978a9be28bda91132516cec315833e4593458ee"
+    },
+    {
+      "nbytes": 8815,
+      "path": "manifest.json",
+      "sha256": "34f1889ffa8ee7b5b881f1e101e80b3216bd93274f26cc8aa889db6ef267d8be"
+    },
+    {
+      "nbytes": 30,
+      "path": "special_tokens_map.json",
+      "sha256": "a46b0e7030b0b643c1fa11e0e579657ff879d1014c0d937d8a4560cf43623afd"
+    },
+    {
+      "nbytes": 69712,
+      "path": "tensors/000.safetensors",
+      "sha256": "c543240ff968a7154332ceadcbbe2476f521135b670b9f20e75b43f0da67f528"
+    },
+    {
+      "nbytes": 69712,
+      "path": "tensors/001.safetensors",
+      "sha256": "c543240ff968a7154332ceadcbbe2476f521135b670b9f20e75b43f0da67f528"
+    },
+    {
+      "nbytes": 328,
+      "path": "tensors/002.safetensors",
+      "sha256": "260b58498e066e1a860e6e2815799fd4e9096a8d7870a31f5960d02ddce227aa"
+    },
+    {
+      "nbytes": 16742,
+      "path": "tensors/003.safetensors",
+      "sha256": "923f8563163cbfca88c22b35a396db4f1f9d7794cf31eed80fb02891265811db"
+    },
+    {
+      "nbytes": 16739,
+      "path": "tensors/004.safetensors",
+      "sha256": "0bae1bec9129df24c92284bc589b44b2953deaace8d2bd302f128e5baf219802"
+    },
+    {
+      "nbytes": 16664,
+      "path": "tensors/005.safetensors",
+      "sha256": "ad7c6766b69a7893cd4eb05718d0b1f976a8bb9135a69884ee5b70aeffb920d4"
+    },
+    {
+      "nbytes": 328,
+      "path": "tensors/006.safetensors",
+      "sha256": "260b58498e066e1a860e6e2815799fd4e9096a8d7870a31f5960d02ddce227aa"
+    },
+    {
+      "nbytes": 328,
+      "path": "tensors/007.safetensors",
+      "sha256": "260b58498e066e1a860e6e2815799fd4e9096a8d7870a31f5960d02ddce227aa"
+    },
+    {
+      "nbytes": 16719,
+      "path": "tensors/008.safetensors",
+      "sha256": "dc9a6ec094141d0ef8a90feec4471702f5a2ae65ccc6b43da46d1c84893bc61b"
+    },
+    {
+      "nbytes": 16734,
+      "path": "tensors/009.safetensors",
+      "sha256": "5e40009c79bd7dc1f2a95f88c115ed0d1f637e208720c67477e2a668ac11880b"
+    },
+    {
+      "nbytes": 328,
+      "path": "tensors/010.safetensors",
+      "sha256": "260b58498e066e1a860e6e2815799fd4e9096a8d7870a31f5960d02ddce227aa"
+    },
+    {
+      "nbytes": 16584,
+      "path": "tensors/011.safetensors",
+      "sha256": "ce68104e16d54f1fb04c99fbf5b3b53ed7974317ce78908cdb57670294729d00"
+    },
+    {
+      "nbytes": 16968,
+      "path": "tensors/012.safetensors",
+      "sha256": "7d6c4fbbd2f1f22ac629322b044ba211b6761c30b4c57b1b9cf4ba1bc160d3d2"
+    },
+    {
+      "nbytes": 328,
+      "path": "tensors/013.safetensors",
+      "sha256": "260b58498e066e1a860e6e2815799fd4e9096a8d7870a31f5960d02ddce227aa"
+    },
+    {
+      "nbytes": 5632,
+      "path": "tokenizer.json",
+      "sha256": "3c96a7ceecee31752a132573eeaf2d54d4f2125fe01f31728d4d2ecdfb11f34a"
+    },
+    {
+      "nbytes": 419,
+      "path": "tokenizer_config.json",
+      "sha256": "065d14921c71092c5f92f96e05b026c1a37729e16aecc7e7f32daf81b099d5be"
+    }
+  ],
+  "files_root": "package",
+  "format": "cloudrun-validation-summary-v1",
+  "hf_job_id": null,
+  "manifest_nbytes": 8815,
+  "manifest_sha256": "34f1889ffa8ee7b5b881f1e101e80b3216bd93274f26cc8aa889db6ef267d8be",
+  "mode": "dev",
+  "model_revision": "1111111111111111111111111111111111111111",
+  "package_bytes": 319901,
+  "profile": "test-tiny-qwen3",
+  "provenance": {
+    "archive_sha256": null,
+    "device": "cpu",
+    "flavor": null,
+    "hub_commit_sha": null,
+    "image_digest": null,
+    "lock_sha256": null,
+    "model_revision": "1111111111111111111111111111111111111111",
+    "source_sha": null
+  },
+  "run_id": "encode-magnitude",
+  "source_anchor": "70dd9786bb153dd6ff88328407ad90446557a5a552eb86bcabf6ba2c4f688c53",
+  "stream_bytes": {
+    "coefficients_bytes": 392,
+    "payload_files": 14,
+    "payload_header_bytes": 2928,
+    "target_elements": 114688,
+    "target_payload_bytes": 114350,
+    "target_stream_bytes": {
+      "codes": 30684,
+      "coefficients": 392,
+      "mask": 14336,
+      "protected": 65746,
+      "scales": 3584
+    },
+    "untouched_payload_bytes": 140544,
+    "untouched_stream_bytes": {
+      "words": 140544
+    }
+  },
+  "validated_anchor": "7f18aa99c4950e15dc53710c61026a9ad5f8040a7cff48bc262f7b55248e7572",
+  "validator": {
+    "diagnostics": {
+      "all_target_mse": 2.2511217468529345e-06,
+      "all_zero_eligible_groups": 0,
+      "eligible_elements": 81815,
+      "eligible_mse": 3.1556151182921145e-06,
+      "eligible_sse": 0.25817665090306935,
+      "first_best_step_histogram": [
+        11,
+        29,
+        49,
+        109,
+        154,
+        135,
+        131,
+        113,
+        83,
+        39,
+        43
+      ],
+      "groups": 896,
+      "invalid_repeat_groups": 0,
+      "no_eligible_groups": 0,
+      "preserved_sse": 0.0,
+      "protected_elements": 32873,
+      "target_elements": 114688
+    }
+  },
+  "workers": 2
+}

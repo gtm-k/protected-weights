@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "worker": {
+    "python": "3.11",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.55.2",
+    "tokenizers": "0.21.4",
+    "numpy": "2.2.6",
+    "safetensors": "0.6.2",
+    "scipy": "1.15.3",
+    "datasets": "4.0.0",
+    "accelerate": "1.10.1",
+    "psutil": "7.0.0",
+    "huggingface_hub": "0.34.4",
+    "hqq": "0.2.8.post1",
+    "termcolor": "3.1.0",
+    "einops": "0.8.1"
+  },
+  "control_hub": "1.15.0",
+  "image": "pytorch/pytorch@sha256:417bd75df6365104c283ea4c1651fb3530d9eb5a4c2fafa51943cff2a94e6385",
+  "dependency_lock_sha256": "29048e649a3dd49f9b1df73efac1060c45691cab2a8e960d02efc31a26760bd3",
+  "proofs": {
+    "image_inventory_sha256": null,
+    "dependency_closure_sha256": null,
+    "hqq_wheel_sha256": null,
+    "linux_parity_sha256": null,
+    "cuda_hqq_parity_sha256": null
+  },
+  "not_ready": [
+    "IMAGE_CONTENTS_UNVERIFIED",
+    "TRANSITIVE_LOCK_INCOMPLETE",
+    "HQQ_LINUX_WHEEL_UNBUILT",
+    "LINUX_PARITY_NOT_RUN",
+    "CUDA_HQQ_PARITY_NOT_RUN"
+  ]
+}

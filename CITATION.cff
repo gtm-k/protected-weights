@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Protected Weights: an experimental study of one mixed-precision quantization recipe on Qwen3-0.6B and Qwen3-32B"
+type: software
+authors:
+  - family-names: Kethineedi
+    given-names: Gowtham
+version: 0.1.0
+date-released: "2027-01-01"
+license: Apache-2.0
+repository-code: "https://github.com/gtm-k/protected-weights"
+abstract: >-
+  One weight-quantization recipe keeps the weights with the largest absolute values in each group of 128 as exact BF16
+  values and quantizes the other weights to seven uniform levels. The study tested it on
+  Qwen3-0.6B and Qwen3-32B against three limits that were fixed before the results. The recipe
+  missed the perplexity limit at both sizes. The repository holds the code, the aggregate
+  numbers and the paper.
+keywords:
+  - quantization
+  - large language models
+  - mixed precision
+  - negative result
+  - reproducibility

@@ -1,0 +1,14 @@
+# Job environment (PLAN.md decision log, "Two environments").
+# hqq 0.2.8.post1, termcolor 3.1.0 and einops 0.8.1 are vendored, not installed.
+# The lock is compiled with uv; the exact command is in the lock header.
+torch==2.8.0+cu128
+transformers==4.55.2
+tokenizers==0.21.4
+safetensors==0.6.2
+numpy==2.2.6
+scipy==1.15.3
+datasets==4.0.0
+accelerate==1.10.1
+psutil==7.0.0
+huggingface_hub==0.34.4
+pyarrow==26.0.0

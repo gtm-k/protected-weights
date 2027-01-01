@@ -1,0 +1,3 @@
+# Launcher environment (laptop only; never shipped to a job).
+# Nothing from the scoring stack. run_job, Volume, repo and bucket calls need >= 1.8.
+huggingface_hub>=1.8

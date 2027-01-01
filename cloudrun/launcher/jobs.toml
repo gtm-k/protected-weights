@@ -1,0 +1,948 @@
+# P8a launcher-only specs. Never uploaded.
+# Time rule: timeout = 2 x estimate; abort = 1.5 x estimate; decode bound = estimate.
+# L2 estimate 450 s. P9 replaces provisional 32B time/worker bounds with P8b measurements.
+# P10a extends the aggregate argument test when its parser exists.
+[hub]
+code_repo = "gtm-k/quantization-cloudrun"
+runs_bucket = "gtm-k/cloud32-v2-runs"
+runs_prefix = "cloud32-v2"
+
+[specs.plumbing]
+kind = "plumbing"
+entry = "cloudrun"
+args = ["plumbing", "--check", "basic"]
+flavor = "cpu-basic"
+rate_microusd_per_minute = 167
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+profile = "qwen3-0.6b"
+
+[[specs.plumbing.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.plumbing.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.plumbing.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[[specs.plumbing.mounts]]
+name = "runs-ro"
+type = "bucket"
+source = "gtm-k/cloud32-v2-runs"
+mount_path = "/inputs/runs-ro"
+read_only = true
+path = "cloud32-v2/_plumbing-ro"
+
+[specs.plumbing-gpu]
+kind = "plumbing"
+entry = "cloudrun"
+args = ["plumbing", "--check", "gpu"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+profile = "qwen3-0.6b"
+
+[[specs.plumbing-gpu.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.plumbing-gpu.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.plumbing-gpu.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[[specs.plumbing-gpu.mounts]]
+name = "runs-ro"
+type = "bucket"
+source = "gtm-k/cloud32-v2-runs"
+mount_path = "/inputs/runs-ro"
+read_only = true
+path = "cloud32-v2/_plumbing-ro"
+
+[specs.large-object]
+kind = "plumbing"
+entry = "cloudrun"
+args = ["plumbing", "--check", "large-object", "--size-gb", "40"]
+flavor = "cpu-performance"
+rate_microusd_per_minute = 31667
+timeout_seconds = 1800
+abort_after_projected_seconds = 1350
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+profile = "qwen3-0.6b"
+
+[[specs.large-object.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[specs.l2-original-encode]
+kind = "encode"
+entry = "cloudrun"
+args = ["encode", "validate", "publish"]
+flavor = "cpu-basic"
+rate_microusd_per_minute = 167
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "original"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+
+[[specs.l2-original-encode.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[specs.l2-original-score]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "original"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+
+[[specs.l2-original-score.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-original-score.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-original-score.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l2-hqq4-encode]
+kind = "encode"
+entry = "cloudrun"
+args = ["encode", "validate", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq4"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+
+[[specs.l2-hqq4-encode.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[specs.l2-hqq4-score]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq4"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+
+[[specs.l2-hqq4-score.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-hqq4-score.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-hqq4-score.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l2-hqq8-encode]
+kind = "encode"
+entry = "cloudrun"
+args = ["encode", "validate", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq8"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+
+[[specs.l2-hqq8-encode.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[specs.l2-hqq8-score]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq8"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+
+[[specs.l2-hqq8-score.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-hqq8-score.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-hqq8-score.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l2-magnitude-encode]
+kind = "encode"
+entry = "cloudrun"
+args = ["encode", "validate", "publish"]
+flavor = "cpu-performance"
+rate_microusd_per_minute = 31667
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+executor = "process"
+workers = 2
+
+[[specs.l2-magnitude-encode.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[specs.l2-magnitude-score]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+executor = "process"
+workers = 2
+
+[[specs.l2-magnitude-score.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-magnitude-score.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-magnitude-score.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l3-dev]
+kind = "score"
+entry = "cloudrun"
+args = ["score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 1800
+abort_after_projected_seconds = 1350
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "original"
+profile = "qwen3-32b"
+mode = "dev"
+final = false
+decode_timeout_seconds = 900
+
+[[specs.l3-dev.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[[specs.l3-dev.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l3-dev.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l3-original]
+kind = "score"
+entry = "cloudrun"
+args = ["score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 7200
+abort_after_projected_seconds = 5400
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "original"
+profile = "qwen3-32b"
+mode = "final"
+final = true
+decode_timeout_seconds = 3600
+
+[[specs.l3-original.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[[specs.l3-original.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l3-original.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l4-hqq4-encode]
+kind = "encode"
+entry = "cloudrun"
+args = ["encode", "validate", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 14400
+abort_after_projected_seconds = 10800
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq4"
+profile = "qwen3-32b"
+mode = "final"
+final = true
+decode_timeout_seconds = 7200
+
+[[specs.l4-hqq4-encode.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[specs.l4-hqq4-score]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 7200
+abort_after_projected_seconds = 5400
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq4"
+profile = "qwen3-32b"
+mode = "final"
+final = true
+decode_timeout_seconds = 3600
+requires_input = true
+
+[[specs.l4-hqq4-score.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[[specs.l4-hqq4-score.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l4-hqq4-score.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l4-hqq8-encode]
+kind = "encode"
+entry = "cloudrun"
+args = ["encode", "validate", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 14400
+abort_after_projected_seconds = 10800
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq8"
+profile = "qwen3-32b"
+mode = "final"
+final = true
+decode_timeout_seconds = 7200
+
+[[specs.l4-hqq8-encode.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[specs.l4-hqq8-score]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 7200
+abort_after_projected_seconds = 5400
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq8"
+profile = "qwen3-32b"
+mode = "final"
+final = true
+decode_timeout_seconds = 3600
+requires_input = true
+
+[[specs.l4-hqq8-score.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[[specs.l4-hqq8-score.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l4-hqq8-score.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l5-magnitude-encode]
+kind = "encode"
+entry = "cloudrun"
+args = ["encode", "validate", "publish"]
+flavor = "cpu-performance"
+rate_microusd_per_minute = 31667
+timeout_seconds = 14400
+abort_after_projected_seconds = 10800
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-32b"
+mode = "final"
+final = true
+decode_timeout_seconds = 7200
+executor = "process"
+workers = 16
+
+[[specs.l5-magnitude-encode.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[specs.l5-magnitude-score]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "rtx-pro-6000"
+rate_microusd_per_minute = 45833
+timeout_seconds = 7200
+abort_after_projected_seconds = 5400
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-32b"
+mode = "final"
+final = true
+decode_timeout_seconds = 3600
+requires_input = true
+executor = "process"
+workers = 16
+
+[[specs.l5-magnitude-score.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[[specs.l5-magnitude-score.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l5-magnitude-score.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.probe-process-32]
+kind = "probe"
+entry = "cloudrun"
+args = ["probe", "--configuration", "process:32:600", "--shared", "model.layers.0.self_attn.q_proj.weight", "model.layers.16.mlp.up_proj.weight", "model.layers.32.self_attn.k_proj.weight", "model.layers.63.mlp.down_proj.weight"]
+flavor = "cpu-performance"
+rate_microusd_per_minute = 31667
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-32b"
+
+[[specs.probe-process-32.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[specs.probe-process-16]
+kind = "probe"
+entry = "cloudrun"
+args = ["probe", "--configuration", "process:16:600", "--shared", "model.layers.0.self_attn.q_proj.weight", "model.layers.16.mlp.up_proj.weight", "model.layers.32.self_attn.k_proj.weight", "model.layers.63.mlp.down_proj.weight"]
+flavor = "cpu-performance"
+rate_microusd_per_minute = 31667
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-32b"
+
+[[specs.probe-process-16.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[specs.probe-thread-32]
+kind = "probe"
+entry = "cloudrun"
+args = ["probe", "--configuration", "thread:32:600", "--shared", "model.layers.0.self_attn.q_proj.weight", "model.layers.16.mlp.up_proj.weight", "model.layers.32.self_attn.k_proj.weight", "model.layers.63.mlp.down_proj.weight"]
+flavor = "cpu-performance"
+rate_microusd_per_minute = 31667
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-32b"
+
+[[specs.probe-thread-32.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[specs.probe-thread-16]
+kind = "probe"
+entry = "cloudrun"
+args = ["probe", "--configuration", "thread:16:600", "--shared", "model.layers.0.self_attn.q_proj.weight", "model.layers.16.mlp.up_proj.weight", "model.layers.32.self_attn.k_proj.weight", "model.layers.63.mlp.down_proj.weight"]
+flavor = "cpu-performance"
+rate_microusd_per_minute = 31667
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-32b"
+
+[[specs.probe-thread-16.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-32B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "9216db5781bf21249d130ec9da846c4624c16137"
+
+[specs.l2-original-score-h200]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "h200"
+rate_microusd_per_minute = 83333
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "original"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+
+[[specs.l2-original-score-h200.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-original-score-h200.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-original-score-h200.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l2-hqq4-score-h200]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "h200"
+rate_microusd_per_minute = 83333
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq4"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+
+[[specs.l2-hqq4-score-h200.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-hqq4-score-h200.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-hqq4-score-h200.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l2-hqq8-score-h200]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "h200"
+rate_microusd_per_minute = 83333
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "hqq8"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+
+[[specs.l2-hqq8-score-h200.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-hqq8-score-h200.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-hqq8-score-h200.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.l2-magnitude-score-h200]
+kind = "decode"
+entry = "cloudrun"
+args = ["decode", "score", "publish"]
+flavor = "h200"
+rate_microusd_per_minute = 83333
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"
+cgroup_root = "/sys/fs/cgroup"
+arm = "magnitude"
+profile = "qwen3-0.6b"
+mode = "final"
+final = true
+decode_timeout_seconds = 450
+requires_input = true
+executor = "process"
+workers = 2
+
+[[specs.l2-magnitude-score-h200.mounts]]
+name = "model"
+type = "model"
+source = "Qwen/Qwen3-0.6B"
+mount_path = "/inputs/model"
+read_only = true
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"
+
+[[specs.l2-magnitude-score-h200.mounts]]
+name = "wikitext"
+type = "dataset"
+source = "Salesforce/wikitext"
+mount_path = "/inputs/wikitext"
+read_only = true
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+
+[[specs.l2-magnitude-score-h200.mounts]]
+name = "arc"
+type = "dataset"
+source = "allenai/ai2_arc"
+mount_path = "/inputs/arc"
+read_only = true
+revision = "210d026faf9955653af8916fad021475a3f00453"
+
+[specs.aggregate]
+kind = "aggregate"
+requires_input = true
+entry = "cloudrun.aggregate"
+args = []
+flavor = "cpu-basic"
+rate_microusd_per_minute = 167
+timeout_seconds = 900
+abort_after_projected_seconds = 675
+workdir = "/tmp/cloudrun"
+own_mount_path = "/outputs/run"

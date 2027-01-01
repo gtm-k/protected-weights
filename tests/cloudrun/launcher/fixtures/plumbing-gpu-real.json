@@ -1,0 +1,434 @@
+{
+  "check": "gpu",
+  "checks": {
+    "bootstrap": {
+      "code_tree": {
+        "archive_hash": true,
+        "archive_source_sha": true,
+        "files_match_archive": true,
+        "job_lock": true
+      },
+      "mismatched": [],
+      "ok": true,
+      "record": {
+        "archive_sha256": "473e28edff2658666d09f904542d70c02f5d8735a4008fde7f3a9d74ec27ce32",
+        "bootstrap_prefix": "/tmp/cloudrun/bootstrap/venv",
+        "entry": "cloudrun",
+        "files": 140,
+        "format": "cloudrun-bootstrap-v1",
+        "hub_commit_sha": "f9b50c4975932d3259e71dfd6041e22290c4f467",
+        "image": "ghcr.io/astral-sh/uv@sha256:58683a39536f1f4ed2e1dd79cf155edccfb47731aba8964bd0312aac942126cf",
+        "image_digest": "sha256:58683a39536f1f4ed2e1dd79cf155edccfb47731aba8964bd0312aac942126cf",
+        "lock_sha256": "d242c8518dd91166e5e4dcc493971be4fefaa833dba61859607e73159a3396d1",
+        "private": true,
+        "python": "3.11.14",
+        "repo_id": "gtm-k/quantization-cloudrun",
+        "source": "hub",
+        "source_sha": "72b9b1b61cf0cf0d3f510f6ca91576376b745be6",
+        "unlisted": [
+          ".gitattributes"
+        ],
+        "uv": [
+          "uv"
+        ]
+      }
+    },
+    "environment": {
+      "facts": {
+        "compared_memory_bytes": 4044128256,
+        "cpu_affinity_count": 192,
+        "cpu_count": 192,
+        "cuda": "12.8",
+        "cuda_available": true,
+        "cudnn": 91002,
+        "dirty_writeback_bytes": 3492564992,
+        "driver": "580.178.04",
+        "effective_ram_bytes": 256000000000,
+        "gpu": {
+          "capability": "12.0",
+          "count": 1,
+          "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "total_memory_bytes": 101973819392
+        },
+        "host_ram_bytes": 2147443175424,
+        "memory_stat": {
+          "file": 7355531264,
+          "file_dirty": 3492564992,
+          "file_writeback": 0,
+          "shmem": 19738624
+        },
+        "platform": "Linux-6.12.113-138.209.amzn2023.x86_64-x86_64-with-glibc2.36",
+        "python": "3.11.14",
+        "python_implementation": "CPython",
+        "ram_bytes": 2147443175424,
+        "raw_usage_bytes": 7887355904,
+        "source": "cgroup-v2",
+        "torch": "2.8.0+cu128",
+        "workdir_filesystem": {
+          "fstype": "overlay",
+          "mountpoint": "/"
+        },
+        "workdir_free_bytes": 14484043726848,
+        "workdir_total_bytes": 15197320249344
+      },
+      "ok": true
+    },
+    "gpu": {
+      "capability": "12.0",
+      "cuda": "12.8",
+      "cuda_available": true,
+      "device_count": 1,
+      "kernel_exact": true,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "ok": true,
+      "torch": "2.8.0+cu128",
+      "total_memory_bytes": 101973819392
+    },
+    "inputs": {
+      "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+      "datasets": {
+        "arc": {
+          "test_stat_bytes": 346257,
+          "validation_sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+        },
+        "wikitext": {
+          "test_stat_bytes": 732610,
+          "validation_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+        }
+      },
+      "ok": true
+    },
+    "mounts": {
+      "listings": {
+        "arc": {
+          "entries": [
+            {
+              "nbytes": 1174,
+              "path": ".gitattributes",
+              "symlink": false
+            },
+            {
+              "nbytes": 9001,
+              "path": "README.md",
+              "symlink": false
+            },
+            {
+              "nbytes": 203808,
+              "path": "ARC-Challenge/test-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 189909,
+              "path": "ARC-Challenge/train-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 55743,
+              "path": "ARC-Challenge/validation-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 346257,
+              "path": "ARC-Easy/test-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 330598,
+              "path": "ARC-Easy/train-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 86080,
+              "path": "ARC-Easy/validation-00000-of-00001.parquet",
+              "symlink": false
+            }
+          ],
+          "files": 8,
+          "is_dir": true,
+          "ok": true,
+          "revision": "210d026faf9955653af8916fad021475a3f00453",
+          "total_bytes": 1222570,
+          "truncated": false
+        },
+        "model": {
+          "entries": [
+            {
+              "nbytes": 1570,
+              "path": ".gitattributes",
+              "symlink": false
+            },
+            {
+              "nbytes": 11343,
+              "path": "LICENSE",
+              "symlink": false
+            },
+            {
+              "nbytes": 13965,
+              "path": "README.md",
+              "symlink": false
+            },
+            {
+              "nbytes": 726,
+              "path": "config.json",
+              "symlink": false
+            },
+            {
+              "nbytes": 239,
+              "path": "generation_config.json",
+              "symlink": false
+            },
+            {
+              "nbytes": 1671853,
+              "path": "merges.txt",
+              "symlink": false
+            },
+            {
+              "nbytes": 1503300328,
+              "path": "model.safetensors",
+              "symlink": false
+            },
+            {
+              "nbytes": 11422654,
+              "path": "tokenizer.json",
+              "symlink": false
+            },
+            {
+              "nbytes": 9732,
+              "path": "tokenizer_config.json",
+              "symlink": false
+            },
+            {
+              "nbytes": 2776833,
+              "path": "vocab.json",
+              "symlink": false
+            }
+          ],
+          "files": 10,
+          "is_dir": true,
+          "ok": true,
+          "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+          "total_bytes": 1519209243,
+          "truncated": false
+        },
+        "own-prefix": {
+          "entries": [
+            {
+              "nbytes": 0,
+              "path": ".keep",
+              "symlink": false
+            },
+            {
+              "nbytes": 65536,
+              "path": "cloudrun-write-probe-20261101T014455Z-5715419c.bin",
+              "symlink": false
+            },
+            {
+              "nbytes": 3895,
+              "path": "plumbing/plumbing.json",
+              "symlink": false
+            },
+            {
+              "nbytes": 534,
+              "path": "plumbing/status.jsonl",
+              "symlink": false
+            }
+          ],
+          "files": 4,
+          "is_dir": true,
+          "ok": true,
+          "revision": null,
+          "total_bytes": 69965,
+          "truncated": false
+        },
+        "runs-ro": {
+          "entries": [
+            {
+              "nbytes": 0,
+              "path": ".keep",
+              "symlink": false
+            }
+          ],
+          "files": 1,
+          "is_dir": true,
+          "ok": true,
+          "revision": null,
+          "total_bytes": 0,
+          "truncated": false
+        },
+        "wikitext": {
+          "entries": [
+            {
+              "nbytes": 1174,
+              "path": ".gitattributes",
+              "symlink": false
+            },
+            {
+              "nbytes": 10464,
+              "path": "README.md",
+              "symlink": false
+            },
+            {
+              "nbytes": 732610,
+              "path": "wikitext-103-raw-v1/test-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 156987808,
+              "path": "wikitext-103-raw-v1/train-00000-of-00002.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 157088770,
+              "path": "wikitext-103-raw-v1/train-00001-of-00002.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 657209,
+              "path": "wikitext-103-raw-v1/validation-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 721735,
+              "path": "wikitext-103-v1/test-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 155788327,
+              "path": "wikitext-103-v1/train-00000-of-00002.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 155928670,
+              "path": "wikitext-103-v1/train-00001-of-00002.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 655106,
+              "path": "wikitext-103-v1/validation-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 732610,
+              "path": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 6357543,
+              "path": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 657209,
+              "path": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 685430,
+              "path": "wikitext-2-v1/test-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 6068114,
+              "path": "wikitext-2-v1/train-00000-of-00001.parquet",
+              "symlink": false
+            },
+            {
+              "nbytes": 617738,
+              "path": "wikitext-2-v1/validation-00000-of-00001.parquet",
+              "symlink": false
+            }
+          ],
+          "files": 16,
+          "is_dir": true,
+          "ok": true,
+          "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+          "total_bytes": 643690517,
+          "truncated": false
+        }
+      },
+      "ok": true
+    },
+    "negative_writes": {
+      "attempts": {
+        "arc": {
+          "error": "OSError: [Errno 30] Read-only file system: '/inputs/arc/cloudrun-negative-write-20261101T014455Z-5715419c'",
+          "exists_after": false,
+          "negative_write": "refused",
+          "ok": true,
+          "removed": null,
+          "report": {
+            "errno": 30,
+            "oserror": true,
+            "outcome": "error",
+            "type": "OSError"
+          },
+          "returncode": 1
+        },
+        "model": {
+          "error": "OSError: [Errno 30] Read-only file system: '/inputs/model/cloudrun-negative-write-20261101T014455Z-5715419c'",
+          "exists_after": false,
+          "negative_write": "refused",
+          "ok": true,
+          "removed": null,
+          "report": {
+            "errno": 30,
+            "oserror": true,
+            "outcome": "error",
+            "type": "OSError"
+          },
+          "returncode": 1
+        },
+        "runs-ro": {
+          "error": "OSError: [Errno 30] Read-only file system: '/inputs/runs-ro/cloudrun-negative-write-20261101T014455Z-5715419c'",
+          "exists_after": false,
+          "negative_write": "refused",
+          "ok": true,
+          "removed": null,
+          "report": {
+            "errno": 30,
+            "oserror": true,
+            "outcome": "error",
+            "type": "OSError"
+          },
+          "returncode": 1
+        },
+        "wikitext": {
+          "error": "OSError: [Errno 30] Read-only file system: '/inputs/wikitext/cloudrun-negative-write-20261101T014455Z-5715419c'",
+          "exists_after": false,
+          "negative_write": "refused",
+          "ok": true,
+          "removed": null,
+          "report": {
+            "errno": 30,
+            "oserror": true,
+            "outcome": "error",
+            "type": "OSError"
+          },
+          "returncode": 1
+        }
+      },
+      "ok": true
+    },
+    "own_prefix": {
+      "file": "cloudrun-write-probe-20261101T014455Z-5715419c.bin",
+      "nbytes_read": 65536,
+      "nbytes_written": 65536,
+      "ok": true,
+      "sha256_read": "cb84995b403670c2f1321e569313d89bfad52efd1405bca77afdd8ed66bbef48",
+      "sha256_written": "cb84995b403670c2f1321e569313d89bfad52efd1405bca77afdd8ed66bbef48"
+    },
+    "reference_hashes": {
+      "ok": true,
+      "reference_hashes": {
+        "arc_easy.yaml": "96da1d9efe1df88659481cedc13985cb347dc068554a2eae561303fa39bfab3f",
+        "huggingface.py": "56d215b8f713d7579f9c7b58a9b8771b09c88e0e4fb8d1b6dd9068033b614b80",
+        "model.py": "b8b1db336e168b53d9ca808fe837d5bf8943d9dca76a14cf747e4f3a22d50545",
+        "task.py": "4c25a4f1949488483b833ce4fcf91cfd3e066084a9ea00079c6879ae3ba95657"
+      }
+    }
+  },
+  "complete": true,
+  "format": "cloudrun-plumbing-v1",
+  "ok": true,
+  "run_id": "20261101T014455Z-5715419c"
+}

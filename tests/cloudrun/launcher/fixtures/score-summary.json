@@ -1,0 +1,196 @@
+{
+  "acc": 0.6666666666666666,
+  "acc_norm": 0.6666666666666666,
+  "arc": {
+    "acc": 0.6666666666666666,
+    "acc_norm": 0.6666666666666666,
+    "alignment_check": null,
+    "choice_counts": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      5
+    ],
+    "choices_total": 24,
+    "correct_count": 4,
+    "correct_norm_count": 4,
+    "item_order_sha256": "462247948ab19218f702bacf73f09cb44008a799a24f279099133c6eadc1d551",
+    "items_file": "score/arc/items.jsonl",
+    "items_sha256": "321718acc28eeb39c895ed7ec64b18ff8152f87ba2968433fe29b4ec5f45183e",
+    "merge_events": 0,
+    "n": 6,
+    "schema_version": 1,
+    "smoke_evidence_file": null,
+    "smoke_evidence_sha256": null,
+    "tokenization_sha256": "90dff6b8489d66ea085ec9c5f338df39e9aa541af6a97a1428d61e994d52d90f"
+  },
+  "arm": "original",
+  "audits": {
+    "audit_arc_tokenization": {
+      "choice_counts": [
+        3,
+        4,
+        5,
+        3,
+        4,
+        5
+      ],
+      "choices_total": 24,
+      "empty_context_count": 0,
+      "empty_continuation_count": 0,
+      "item_order_sha256": "462247948ab19218f702bacf73f09cb44008a799a24f279099133c6eadc1d551",
+      "merge_events": 0,
+      "n": 6,
+      "overlength_count": 0,
+      "prefix_mismatch_count": 0,
+      "reference_hashes": {
+        "arc_easy.yaml": "96da1d9efe1df88659481cedc13985cb347dc068554a2eae561303fa39bfab3f",
+        "huggingface.py": "56d215b8f713d7579f9c7b58a9b8771b09c88e0e4fb8d1b6dd9068033b614b80",
+        "model.py": "b8b1db336e168b53d9ca808fe837d5bf8943d9dca76a14cf747e4f3a22d50545",
+        "task.py": "4c25a4f1949488483b833ce4fcf91cfd3e066084a9ea00079c6879ae3ba95657"
+      },
+      "schema_version": 1,
+      "tokenization_sha256": "90dff6b8489d66ea085ec9c5f338df39e9aa541af6a97a1428d61e994d52d90f"
+    },
+    "audit_wikitext_tokens": {
+      "joined_text_sha256": "16ea1c51d5e645834ce29bd2193273e9c2218292d48a06efa6e887b028aeb377",
+      "max_targets": 8192,
+      "row_count": 51,
+      "row_order_sha256": "5b1813a968b86e5fe88495821a79bc545bdb4d4e14cf62a46654d8f16e8628b1",
+      "schema_version": 1,
+      "target_count": 1262,
+      "token_count": 1263,
+      "token_sha256": "1166f484b45ce2c56a4b86a0b8c6e23727319893d871c93864bc6a21762c54e1"
+    },
+    "reference_arc_audit": {
+      "passed": true,
+      "tokenization_sha256": "90dff6b8489d66ea085ec9c5f338df39e9aa541af6a97a1428d61e994d52d90f"
+    },
+    "runtime_after_scoring": {
+      "equal_to_before": true,
+      "passed": true
+    },
+    "runtime_before_scoring": {
+      "passed": true
+    }
+  },
+  "config_sha256": "74a1675ed62a460560eefa01b8fd87a287685637cc9493deb6639acea74bcbbc",
+  "correct_count": 4,
+  "correct_norm_count": 4,
+  "dataset_pins_sha256": "901f4e0dee26bffce548456e576d4f066f6529b76b381c59a28242e8847df5eb",
+  "datasets": {
+    "arc": {
+      "nbytes": 2207,
+      "sha256": "644b729cf9970121bcc96da9030a28d93e914ad8ff7fb86707f5a17f81ef6332",
+      "split": "validation"
+    },
+    "wikitext": {
+      "nbytes": 813,
+      "sha256": "7180225e2cfd6b15cbc0c4e679986227cd6e0cb835b183edca22977a5eb72395",
+      "split": "validation"
+    }
+  },
+  "fingerprint": {
+    "attention_implementation": "eager",
+    "cuda": "12.8",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn": 91002,
+    "cudnn_allow_tf32": false,
+    "deterministic_flags": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "seed": 2129,
+      "warn_only": false
+    },
+    "device": "cpu",
+    "driver": "596.52",
+    "flavor": null,
+    "model_dtype": "torch.bfloat16",
+    "placement": {
+      "device": "cpu",
+      "device_map": null,
+      "single_device": true
+    },
+    "reference_hashes": {
+      "arc_easy.yaml": "96da1d9efe1df88659481cedc13985cb347dc068554a2eae561303fa39bfab3f",
+      "huggingface.py": "56d215b8f713d7579f9c7b58a9b8771b09c88e0e4fb8d1b6dd9068033b614b80",
+      "model.py": "b8b1db336e168b53d9ca808fe837d5bf8943d9dca76a14cf747e4f3a22d50545",
+      "task.py": "4c25a4f1949488483b833ce4fcf91cfd3e066084a9ea00079c6879ae3ba95657"
+    },
+    "torch": "2.8.0+cu128"
+  },
+  "format": "cloudrun-score-summary-v1",
+  "hf_job_id": null,
+  "input_manifest_sha256": null,
+  "input_run_id": null,
+  "items": {
+    "count": 6,
+    "dtype": "jsonl",
+    "nbytes": 2245,
+    "path": "score/arc/items.jsonl",
+    "sha256": "321718acc28eeb39c895ed7ec64b18ff8152f87ba2968433fe29b4ec5f45183e"
+  },
+  "load": {
+    "buffer_hashes": {
+      "model.rotary_emb.inv_freq": "840945f38ab9822665f83b5c95fee5ce327c5d5117802e49dc9d463b93a797ff"
+    },
+    "state_sha256_before": "70dd9786bb153dd6ff88328407ad90446557a5a552eb86bcabf6ba2c4f688c53",
+    "tied_storage_groups": [
+      [
+        "lm_head.weight",
+        "model.embed_tokens.weight"
+      ]
+    ]
+  },
+  "loaded_state_anchor": "70dd9786bb153dd6ff88328407ad90446557a5a552eb86bcabf6ba2c4f688c53",
+  "max_targets": 8192,
+  "mode": "dev",
+  "model_id": "test/tiny-qwen3",
+  "model_pins_sha256": "e29cea5f60f3c69fc745f19491c539aeb334de1e44e48627ed1d3fd039e6af08",
+  "model_revision": "1111111111111111111111111111111111111111",
+  "n_items": 6,
+  "n_targets": 1262,
+  "nll": {
+    "count": 1262,
+    "dtype": "<f8",
+    "nbytes": 10224,
+    "path": "score/wikitext/nll.npy",
+    "sha256": "ebbe3b9b843a9d5d570f24088f37276f2dfc27c1a65b6032c2d89c5eca6b4df8"
+  },
+  "ppl": 240.09328794930641,
+  "profile": "qwen3-0.6b",
+  "provenance": {
+    "archive_sha256": null,
+    "device": null,
+    "flavor": null,
+    "hub_commit_sha": null,
+    "image_digest": null,
+    "lock_sha256": null,
+    "model_revision": null,
+    "source_sha": null
+  },
+  "run_id": null,
+  "split": "validation",
+  "wikitext": {
+    "alignment_check": null,
+    "joined_text_sha256": "16ea1c51d5e645834ce29bd2193273e9c2218292d48a06efa6e887b028aeb377",
+    "max_targets": 8192,
+    "mean_nll": 5.481027547606575,
+    "nll_file": "score/wikitext/nll.npy",
+    "nll_sha256": "ebbe3b9b843a9d5d570f24088f37276f2dfc27c1a65b6032c2d89c5eca6b4df8",
+    "ppl": 240.09328794930641,
+    "row_count": 51,
+    "row_order_sha256": "5b1813a968b86e5fe88495821a79bc545bdb4d4e14cf62a46654d8f16e8628b1",
+    "schema_version": 1,
+    "target_count": 1262,
+    "token_count": 1263,
+    "token_sha256": "1166f484b45ce2c56a4b86a0b8c6e23727319893d871c93864bc6a21762c54e1",
+    "total_nll": 6917.056765079498
+  }
+}
