@@ -12,7 +12,7 @@
 The recipe keeps the weights with the largest absolute values in each small group as exact 16-bit values and sends the other weights to seven levels.
 It is an experimental study, done as a holiday side project with AI coding agents. It is not a product and not a maintained library. It makes no claim about novelty, speed or memory.
 
-[Paper](paper/paper.md) · [Results page](report/index.html) (open it offline) · [Numbers](results/README.md) · [0.6B package](https://huggingface.co/gtm-k/Qwen3-0.6B-magnitude-uniform3-fit10) and [32B package](https://huggingface.co/gtm-k/Qwen3-32B-magnitude-uniform3-fit10) on Hugging Face
+[Paper](paper/paper.md) · [Results page](report/index.html) (open it offline) · [Numbers](results/README.md) · [0.6B package](https://huggingface.co/gtm-k/Qwen3-0.6B-magnitude-uniform3-fit10) and [32B package](https://huggingface.co/gtm-k/Qwen3-32B-magnitude-uniform3-fit10) on Hugging Face · [Side-by-side demo](https://huggingface.co/spaces/gtm-k/protected-weights-demo) (Qwen3-0.6B, on Hugging Face Spaces)
 
 ## In plain words
 
